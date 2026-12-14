@@ -1,1 +1,356 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekend in Valle d'Aosta – Bard, Aosta e Fénis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            alpine: {
+              dark: '#1b2b27',
+              green: '#2d473e',
+              gold: '#c29958',
+              cream: '#f8f6f2',
+              stone: '#e9e4dc'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #printable-cover, #printable-cover * { visibility: visible; }
+      #printable-cover {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 148mm;
+        height: 210mm;
+        margin: 0;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      @page { size: A5 portrait; margin: 0; }
+    }
+  </style>
+</head>
+<body class="bg-alpine-cream text-stone-800 antialiased">
+
+  <!-- Barra superiore -->
+  <nav class="sticky top-0 z-40 bg-alpine-dark/95 text-white backdrop-blur border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-alpine-gold"></span>
+        <span class="font-serif text-lg tracking-wide">Valle d'Aosta</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <a href="#sabato" class="px-3 py-1.5 rounded-full hover:bg-white/10 transition">Sabato · Bard</a>
+        <a href="#domenica" class="px-3 py-1.5 rounded-full hover:bg-white/10 transition">Domenica · Aosta &amp; Fénis</a>
+        <a href="#copertina" class="px-3 py-1.5 rounded-full bg-alpine-gold text-alpine-dark font-semibold hover:brightness-110 transition">Copertina A5 &amp; QR</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="relative bg-alpine-dark text-white overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="uppercase tracking-[0.22em] text-xs text-alpine-gold font-semibold mb-3">Guida Digitale di Viaggio</p>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight mb-4">Weekend tra Fortezze, Storia Romana e Castelli</h1>
+        <p class="text-stone-300 text-base leading-relaxed mb-6">
+          Due giorni in Valle d'Aosta: arrivo serale al Forte di Bard, cena tipica nel borgo, passeggiata tra i monumenti romani e i musei di Aosta e visita pomeridiana al Castello di Fénis.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#sabato" class="px-5 py-2.5 rounded-xl bg-alpine-gold text-alpine-dark font-semibold text-sm hover:brightness-110 transition">Inizia l'itinerario</a>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl border border-white/25 text-white text-sm font-medium hover:bg-white/10 transition">Stampa Copertina A5</button>
+        </div>
+      </div>
+      <!-- Illustrazione panoramica Forte di Bard -->
+      <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-alpine-green">
+        <svg viewBox="0 0 800 500" class="w-full h-auto block" role="img" aria-label="Panorama del Forte di Bard tra le montagne">
+          <defs>
+            <linearGradient id="skyBard" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#14232c"/>
+              <stop offset="60%" stop-color="#2c4c5b"/>
+              <stop offset="100%" stop-color="#d89b56"/>
+            </linearGradient>
+            <linearGradient id="rockBard" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5d5852"/>
+              <stop offset="100%" stop-color="#2c2a27"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#skyBard)"/>
+          <polygon points="0,340 160,130 340,310 520,110 710,290 800,210 800,500 0,500" fill="#23373d" opacity="0.75"/>
+          <polygon points="180,500 280,250 400,215 530,245 630,500" fill="url(#rockBard)"/>
+          <!-- Bastioni Forte di Bard -->
+          <rect x="295" y="195" width="210" height="32" rx="2" fill="#e5dccb"/>
+          <rect x="315" y="170" width="170" height="27" rx="2" fill="#efe7d8"/>
+          <rect x="345" y="150" width="110" height="22" rx="2" fill="#f7f1e6"/>
+          <polygon points="340,150 400,132 460,150" fill="#7a4b32"/>
+          <!-- Finestre illuminate -->
+          <g fill="#ffcf70">
+            <rect x="310" y="205" width="8" height="10"/><rect x="330" y="205" width="8" height="10"/>
+            <rect x="350" y="205" width="8" height="10"/><rect x="370" y="205" width="8" height="10"/>
+            <rect x="415" y="205" width="8" height="10"/><rect x="435" y="205" width="8" height="10"/>
+            <rect x="455" y="205" width="8" height="10"/><rect x="475" y="205" width="8" height="10"/>
+            <rect x="335" y="178" width="7" height="9"/><rect x="360" y="178" width="7" height="9"/>
+            <rect x="425" y="178" width="7" height="9"/><rect x="450" y="178" width="7" height="9"/>
+          </g>
+          <!-- Borgo ai piedi -->
+          <rect x="120" y="425" width="560" height="75" fill="#182420"/>
+          <rect x="220" y="395" width="55" height="45" fill="#c9b99f"/>
+          <polygon points="215,395 247,375 280,395" fill="#6d432c"/>
+          <rect x="290" y="402" width="65" height="38" fill="#d8cab3"/>
+          <polygon points="285,402 322,382 360,402" fill="#5e3a27"/>
+          <rect x="470" y="398" width="60" height="42" fill="#cfc0a7"/>
+          <polygon points="465,398 500,378 535,398" fill="#6d432c"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12 space-y-16">
+
+    <!-- SABATO -->
+    <section id="sabato" class="space-y-8">
+      <div class="border-b border-stone-300 pb-4">
+        <span class="text-xs uppercase tracking-widest text-alpine-gold font-bold">Giorno 1 · Sabato Sera</span>
+        <h2 class="font-serif text-3xl font-bold text-alpine-dark mt-1">Arrivo a Bard e Serata nel Borgo</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Tappa 1: Hotel Cavour -->
+        <article class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col">
+          <svg viewBox="0 0 600 300" class="w-full h-48 object-cover block" role="img" aria-label="Hotel Cavour et des Officiers al Forte di Bard">
+            <rect width="600" height="300" fill="#162133"/>
+            <rect x="60" y="55" width="480" height="215" fill="#d5cbbd"/>
+            <rect x="60" y="245" width="480" height="55" fill="#4f4b46"/>
+            <path d="M165,245 L165,165 A45,45 0 0,1 255,165 L255,245 Z" fill="#2c2926"/>
+            <path d="M345,245 L345,165 A45,45 0 0,1 435,165 L435,245 Z" fill="#ffdf9e"/>
+            <rect x="85" y="135" width="65" height="52" rx="4" fill="#231f1d" stroke="#ffcf75" stroke-width="2"/>
+            <text x="117" y="157" fill="#fff4d8" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">HOTEL</text>
+            <text x="117" y="173" fill="#fff4d8" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">CAVOUR</text>
+            <circle cx="390" cy="110" r="14" fill="#ffe7ad" opacity="0.85"/>
+          </svg>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-2">
+                <span class="font-semibold text-alpine-green">LOGISTICA SERALE</span>
+                <span>Check-in &amp; Borgo</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-alpine-dark mb-2">Hotel Cavour et des Officiers</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Arrivo in serata per il check-in all'interno del Forte di Bard e passeggiata rilassante tra le vie storiche del borgo sottostante.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-stone-100 flex flex-wrap gap-2">
+              <a href="https://hotelcavour.fortedibard.it/" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-alpine-dark text-white text-xs font-semibold hover:bg-alpine-green transition">Sito Ufficiale Hotel</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Cavour+et+des+Officiers+Forte+di+Bard" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100 transition">Apri Mappa</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tappa 2: Cantina La Crèche -->
+        <article class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col">
+          <svg viewBox="0 0 600 300" class="w-full h-48 object-cover block" role="img" aria-label="Cantina La Crèche a Bard">
+            <rect width="600" height="300" fill="#3a2a1e"/>
+            <path d="M0,150 Q300,15 600,150 L600,300 L0,300 Z" fill="#5b4636"/>
+            <rect x="0" y="235" width="600" height="65" fill="#2a1d14"/>
+            <!-- Botte e calici -->
+            <ellipse cx="445" cy="215" rx="58" ry="68" fill="#7c4e2d" stroke="#3b2313" stroke-width="5"/>
+            <line x1="392" y1="190" x2="498" y2="190" stroke="#2d2926" stroke-width="4"/>
+            <line x1="392" y1="240" x2="498" y2="240" stroke="#2d2926" stroke-width="4"/>
+            <rect x="85" y="185" width="235" height="65" rx="6" fill="#6b3f22"/>
+            <circle cx="170" cy="145" r="22" fill="#f7c978" opacity="0.35"/>
+            <circle cx="290" cy="120" r="26" fill="#f7c978" opacity="0.35"/>
+          </svg>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-2">
+                <span class="font-semibold text-alpine-green">CENA · VIA VITTORIO EMANUELE II</span>
+                <span>Sabato fino alle 22:00</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-alpine-dark mb-2">Cantina La Crèche</h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                Atmosfera accogliente e informale nel borgo con servizio al tavolo o al banco, carta dei vini e birre selezionate.
+              </p>
+              <p class="text-xs bg-alpine-cream p-2.5 rounded-lg text-stone-700">
+                <strong>Orari:</strong> Sabato fino alle 22:00 (Domenica fino alle 21:00; chiusa lun-ven). Consigliata prenotazione.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-stone-100 flex flex-wrap gap-2">
+              <a href="https://www.facebook.com/cantinalacreche/?locale=it_IT" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-alpine-dark text-white text-xs font-semibold hover:bg-alpine-green transition">Pagina Locale</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Cantina+La+Creche+Via+Vittorio+Emanuele+II+Bard" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100 transition">Apri Mappa</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DOMENICA -->
+    <section id="domenica" class="space-y-8">
+      <div class="border-b border-stone-300 pb-4">
+        <span class="text-xs uppercase tracking-widest text-alpine-gold font-bold">Giorno 2 · Domenica</span>
+        <h2 class="font-serif text-3xl font-bold text-alpine-dark mt-1">Aosta Romana, Pranzo Tipico e Castello di Fénis</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Tappa 3: Aosta & Musei -->
+        <article class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col">
+          <svg viewBox="0 0 600 300" class="w-full h-44 object-cover block" role="img" aria-label="Arco di Augusto e Centro Storico di Aosta">
+            <rect width="600" height="300" fill="#7aa6cc"/>
+            <polygon points="0,240 130,95 280,220 450,80 600,200 600,300 0,300" fill="#eef4f8"/>
+            <rect x="0" y="235" width="600" height="65" fill="#5e6961"/>
+            <!-- Arco di Augusto -->
+            <rect x="190" y="95" width="220" height="145" fill="#c6bba8"/>
+            <polygon points="180,95 300,72 420,95" fill="#6b645c"/>
+            <path d="M250,240 L250,165 A50,50 0 0,1 350,165 L350,240 Z" fill="#7aa6cc"/>
+          </svg>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-semibold text-alpine-green block mb-1">MATTINO · CENTRO STORICO</span>
+              <h3 class="font-serif text-xl font-bold text-alpine-dark mb-2">Aosta, MAR e MegaMuseo</h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                Passeggiata tra Arco di Augusto, mura romane e zona forense. Visita a scelta tra il <strong>MAR</strong> (Piazza Roncas) o il <strong>MegaMuseo</strong> (Corso Saint-Martin-de-Corléans).
+              </p>
+              <p class="text-xs bg-alpine-cream p-2.5 rounded-lg text-stone-700">
+                <strong>Orari invernali:</strong> MAR 10:00–13:00 e 14:00–18:00; MegaMuseo 10:00–18:00.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-stone-100 flex flex-wrap gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Arco+di+Augusto+Aosta" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100 transition">Mappa Centro</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=MegaMuseo+Aosta" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100 transition">Mappa MegaMuseo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tappa 4: Osteria dell'Oca -->
+        <article class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col">
+          <svg viewBox="0 0 600 300" class="w-full h-44 object-cover block" role="img" aria-label="Osteria dell'Oca ad Aosta">
+            <rect width="600" height="300" fill="#4c3c30"/>
+            <rect x="0" y="210" width="600" height="90" fill="#7b4e2d"/>
+            <!-- Caquelon fonduta -->
+            <ellipse cx="300" cy="215" rx="75" ry="26" fill="#231f1e"/>
+            <ellipse cx="300" cy="210" rx="64" ry="19" fill="#f3cf7a"/>
+            <rect x="370" y="206" width="55" height="10" rx="4" fill="#231f1e"/>
+            <circle cx="485" cy="185" r="24" fill="#8b2635"/>
+          </svg>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-semibold text-alpine-green block mb-1">PRANZO · VIA ÉDOUARD AUBERT</span>
+              <h3 class="font-serif text-xl font-bold text-alpine-dark mb-2">Osteria dell'Oca</h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                Sosta accogliente tra pareti in pietra e cucina valdostana: primi piatti, secondi della tradizione, fonduta ed etichette del territorio.
+              </p>
+              <p class="text-xs bg-alpine-cream p-2.5 rounded-lg text-stone-700">
+                <strong>Orario domenicale:</strong> Apertura a pranzo intorno alle 12:30–14:00.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-stone-100 flex flex-wrap gap-2">
+              <a href="https://www.ristoranteosteriadelloca.com/" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-alpine-dark text-white text-xs font-semibold hover:bg-alpine-green transition">Sito Ristorante</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Osteria+dell'Oca+Via+Edouard+Aubert+Aosta" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100 transition">Mappa</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tappa 5: Castello di Fénis -->
+        <article class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden flex flex-col">
+          <svg viewBox="0 0 600 300" class="w-full h-44 object-cover block" role="img" aria-label="Castello di Fénis">
+            <rect width="600" height="300" fill="#6895bd"/>
+            <polygon points="0,210 180,85 380,195 540,95 600,150 600,300 0,300" fill="#3b5e47"/>
+            <rect x="0" y="235" width="600" height="65" fill="#4f7c46"/>
+            <!-- Torri Castello di Fénis -->
+            <rect x="195" y="115" width="38" height="125" fill="#b9afa0"/>
+            <polygon points="190,115 214,82 238,115" fill="#5e5750"/>
+            <rect x="245" y="95" width="46" height="145" fill="#c7bdb0"/>
+            <polygon points="240,95 268,62 296,95" fill="#5e5750"/>
+            <rect x="305" y="108" width="44" height="132" fill="#bfb5a7"/>
+            <polygon points="300,108 327,76 354,108" fill="#5e5750"/>
+            <rect x="360" y="125" width="36" height="115" fill="#b4aa9b"/>
+            <polygon points="355,125 378,94 401,125" fill="#5e5750"/>
+            <rect x="170" y="185" width="255" height="55" fill="#aba090"/>
+          </svg>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-semibold text-alpine-green block mb-1">POMERIGGIO &amp; RIENTRO</span>
+              <h3 class="font-serif text-xl font-bold text-alpine-dark mb-2">Castello di Fénis</h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                Residenza medievale della famiglia Challant con doppia cinta muraria, torri merlate e cortile interno affrescato. Rientro in serata.
+              </p>
+              <p class="text-xs bg-alpine-cream p-2.5 rounded-lg text-stone-700">
+                <strong>Nota logistica:</strong> Accesso pedonale dal parcheggio; orario pomeridiano invernale 14:00–17:00.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-stone-100 flex flex-wrap gap-2">
+              <a href="https://valledaostaheritage.com/chateau-de-fenis/" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-alpine-dark text-white text-xs font-semibold hover:bg-alpine-green transition">Info Castello</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Castello+di+Fenis" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100 transition">Mappa</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- COPERTINA A5 STAMPABILE & QR CODE -->
+    <section id="copertina" class="pt-6 border-t border-stone-300">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm">
+        <div class="max-w-md space-y-4">
+          <span class="text-xs uppercase tracking-widest text-alpine-gold font-bold">Biglietto Regalo &amp; Guida Mobile</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-alpine-dark">Copertina A5 con QR Code</h2>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Stampa questa copertina verticale in formato <strong>A5 (148 × 210 mm)</strong>. Inquadrando il QR code con lo smartphone si apre direttamente questa guida digitale con mappe, orari e prenotazioni.
+          </p>
+          <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-alpine-dark text-white font-semibold text-sm hover:bg-alpine-green transition">
+            Stampa solo la Copertina A5
+          </button>
+        </div>
+
+        <!-- Card A5 -->
+        <div id="printable-cover" class="w-[296px] h-[420px] rounded-2xl overflow-hidden shadow-xl border border-stone-300 bg-alpine-dark text-white flex flex-col justify-between p-6 relative">
+          <div class="text-center space-y-1.5 z-10">
+            <p class="text-[10px] uppercase tracking-[0.28em] text-alpine-gold font-semibold">Invito di Viaggio</p>
+            <h3 class="font-serif text-2xl font-bold leading-snug">Weekend in Valle d'Aosta</h3>
+            <p class="text-xs text-stone-300">Forte di Bard · Aosta · Castello di Fénis</p>
+          </div>
+
+          <div class="my-auto flex flex-col items-center z-10">
+            <div class="bg-white p-3 rounded-2xl shadow-lg">
+              <div id="qrcode"></div>
+            </div>
+            <p class="text-[11px] text-stone-200 mt-3 text-center">Inquadra per aprire l'itinerario e le mappe</p>
+          </div>
+
+          <div class="text-center border-t border-white/15 pt-3 z-10">
+            <p class="text-[10px] tracking-wider text-alpine-gold uppercase">Sabato &amp; Domenica · Guida Digitale</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    new QRCode(document.getElementById("qrcode"), {
+      text: "https://lampalextorino-dot.github.io/aosta-/",
+      width: 128,
+      height: 128,
+      colorDark: "#1b2b27",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  </script>
+</body>
+</html>
